@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article from preferred-citation."
+title: "MS Pattern Explorer"
+type: software
+authors:
+  - family-names: Rutishauser
+    given-names: Yves
+abstract: >-
+  Visual analytics tool for minute-level heart rate and step data of fitness
+  wearables: sequences are grouped with a self-organizing map, searched for
+  similar patterns and shown by time of day, weekday, person and weather.
+keywords:
+  - visual analytics
+  - wearables
+  - time series
+  - self-organizing map
+  - multiple sclerosis
+license: MIT
+repository-code: "https://github.com/yrutis/ms-pattern-explorer"
+preferred-citation:
+  type: article
+  title: "MS Pattern Explorer: interactive visual exploration of temporal activity patterns for multiple sclerosis"
+  authors:
+    - family-names: Morgenshtern
+      given-names: Gabriela
+    - family-names: Rutishauser
+      given-names: Yves
+    - family-names: Haag
+      given-names: Christina
+    - family-names: Wyl
+      name-particle: von
+      given-names: Viktor
+    - family-names: Bernard
+      given-names: Jürgen
+  journal: "Journal of the American Medical Informatics Association"
+  volume: 31
+  issue: 11
+  start: 2496
+  end: 2506
+  year: 2024
+  doi: "10.1093/jamia/ocae230"
+references:
+  - type: thesis
+    thesis-type: "Master's thesis"
+    title: "Interactive Visual Exploration of Temporal Activity Patterns: A Design Study Approach for Multiple Sclerosis Patient Data"
+    authors:
+      - family-names: Rutishauser
+        given-names: Yves
+    institution:
+      name: "University of Zurich, Department of Informatics"
+      city: Zurich
+      country: CH
+    year: 2022

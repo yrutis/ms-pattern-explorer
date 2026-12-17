@@ -1,0 +1,13 @@
+# Tool settings for the backend. The dependencies are pinned in requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, bugbear, import order, commented-out code
+select = ["E", "W", "F", "B", "I", "ERA"]

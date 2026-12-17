@@ -1,0 +1,11 @@
+# Normalize line endings in the repository to LF
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Generated files: collapse them in diffs on GitHub
+services/webapp/package-lock.json linguist-generated=true
+services/backend/requirements.txt linguist-generated=true

@@ -1,0 +1,2 @@
+# Only for docs/scripts/screenshots.py; afterwards run: playwright install chromium
+playwright==1.59.0

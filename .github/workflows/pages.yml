@@ -1,0 +1,70 @@
+# Publishes the demo, which runs in the browser only, on GitHub Pages.
+# GitHub Pages of a free account needs a public repository, so the jobs skip a private one.
+# Once public: Settings > Pages > Source "GitHub Actions", then run this workflow once by hand
+# (Actions > Demo on GitHub Pages > Run workflow); making the repository public does not start it.
+name: Demo on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only by default. The actions are pinned to commits; the comment names the version.
+permissions:
+  contents: read
+
+# one deployment at a time; a running one is finished, not cancelled
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the demo
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/webapp
+    env:
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: services/backend/.python-version
+          cache: pip
+          cache-dependency-path: services/backend/requirements*.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: services/webapp/package-lock.json
+      - name: Install
+        run: |
+          python -m pip install -r ../backend/requirements.txt
+          npm ci
+      - name: Synthetic data for the demo
+        run: npm run demo:data
+      - name: Build
+        run: npm run build:demo
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: services/webapp/dist
+
+  deploy:
+    name: Publish
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,19 @@
+{
+  "patient_id": 1,
+  "preprocessing": {
+    "attribute": "heartrate",
+    "granularity_level": "15min",
+    "seq_len": 24,
+    "window_size": 1,
+    "norm": "min_max",
+    "month": 3
+  },
+  "training": {
+    "som_shape_0": 4,
+    "som_shape_1": 4,
+    "learning_rate": 0.5,
+    "neighborhood_function": "gaussian",
+    "random_seed": 10,
+    "training_iterations": 5000
+  }
+}

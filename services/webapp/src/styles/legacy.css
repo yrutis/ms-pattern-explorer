@@ -1,0 +1,44 @@
+/*
+ * The layout of this app was designed with Vuetify 2. These rules restore the
+ * parts of it that Vuetify 4 changed, so the app looks as it did.
+ */
+
+/* Vuetify 4 no longer resets margins and paddings globally */
+@layer vuetify-core.reset {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Vuetify 4 pads containers with 16px instead of 12px */
+@layer vuetify-overrides {
+  .v-container {
+    padding: 12px;
+  }
+}
+
+/*
+ * Vuetify 4 spaces rows and columns with CSS gap; this restores the earlier
+ * grid with negative row margins and column padding ("Grid legacy mode").
+ */
+@layer vuetify-overrides {
+  .v-row {
+    gap: unset;
+    margin: calc(var(--v-col-gap-y) * -0.5) calc(var(--v-col-gap-x) * -0.5);
+  }
+
+  .v-row + .v-row {
+    margin-top: calc(var(--v-col-gap-y) * 0.5);
+  }
+
+  .v-col {
+    padding: calc(var(--v-col-gap-y) * 0.5) calc(var(--v-col-gap-x) * 0.5);
+    flex-basis: var(--v-col-is-size, calc(100% * var(--v-col-size) / var(--v-col-size-columns)))
+      var(--v-col-is-auto, auto) var(--v-col-is-grow, 0);
+  }
+
+  .v-col:where([class*='v-col--offset-']) {
+    margin-inline-start: calc(100% * var(--v-col-offset) / var(--v-col-size-columns));
+  }
+}
